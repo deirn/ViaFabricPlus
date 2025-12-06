@@ -31,6 +31,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(value = {BlockItemPacketRewriter1_21_5.class, StructuredItemRewriter.class}, remap = false)
 public abstract class MixinStructuredItemRewriter {
 
+    // TODO(Ravel): wildcard and regex target are not supported
+// TODO(Ravel): wildcard and regex target are not supported
     @Redirect(method = "*", at = @At(value = "INVOKE", target = "Lcom/viaversion/viaversion/api/data/entity/EntityTracker;canInstaBuild()Z"))
     private boolean dontCancelPackets(EntityTracker entityTracker) {
         return true;
